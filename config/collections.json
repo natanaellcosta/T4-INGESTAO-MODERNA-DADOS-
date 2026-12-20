@@ -1,0 +1,52 @@
+{
+  "collections": [
+    {
+      "collection": "movies",
+      "modo_carga": "full",
+      "campo_watermark": null,
+      "destino": "movies",
+      "projection": {}
+    },
+    {
+      "collection": "comments",
+      "modo_carga": "incremental",
+      "campo_watermark": "date",
+      "destino": "comments",
+      "projection": {}
+    },
+    {
+      "collection": "users",
+      "modo_carga": "full",
+      "campo_watermark": null,
+      "destino": "users",
+      "projection": {
+        "password": 0
+      }
+    },
+    {
+      "collection": "theaters",
+      "modo_carga": "full",
+      "campo_watermark": null,
+      "destino": "theaters",
+      "projection": {}
+    },
+    {
+      "collection": "sessions",
+      "modo_carga": "full",
+      "campo_watermark": null,
+      "destino": "sessions",
+      "projection": {
+        "jwt": 0
+      }
+    },
+    {
+      "collection": "embedded_movies",
+      "modo_carga": "full",
+      "campo_watermark": null,
+      "destino": "embedded_movies",
+      "projection": {
+        "plot_embedding": 0
+      }
+    }
+  ]
+}

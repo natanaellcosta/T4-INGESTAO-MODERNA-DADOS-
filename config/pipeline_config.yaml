@@ -1,0 +1,34 @@
+# Configuracao geral da pipeline de ingestao
+
+pipeline:
+  name: sample_mflix_ingestion
+  timezone: UTC
+
+source:
+  database: sample_mflix
+  source_path: mongodb_atlas
+  secret_scope: mongodb
+  secret_key: uri
+  batch_size: 1000
+  timeout_ms: 10000
+
+destination:
+  catalog: meucatalogo
+  landing_schema: landing
+  landing_volume: mflix
+  bronze_schema: bronze
+  format: delta
+  partition_column: _ingestion_date
+
+control:
+  log_table: control_ingestion_log
+
+quality:
+  max_divergence_pct: 0
+  max_null_source_id_pct: 0
+  max_duplicate_pct: 0
+
+processing:
+  max_retries: 3
+  retry_delay_seconds: 2
+  output_partitions: 1
